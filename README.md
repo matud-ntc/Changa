@@ -1,42 +1,54 @@
 # Changa
 
-Addon para **World of Warcraft: Forever**. Lee QuestieDB y muestra las misiones que podés hacer a tu nivel, por zona y por mazmorra, al estilo de un diario de mazmorras: grilla de tarjetas, y adentro de cada una las misiones, los jefes y el mapa.
+Addon para **World of Warcraft: Forever**. Te muestra qué misiones podés hacer a tu nivel, agrupadas por zona y por mazmorra y ordenadas por cuánta experiencia dan, para que sepas dónde conviene ir a subir.
+
+Se ve como un diario de mazmorras: una tarjeta por zona o mazmorra, y adentro de cada una las misiones con sus recompensas, los jefes con lo que sueltan y el mapa.
+
+## Instalar
+
+Necesita **[Questie](https://www.curseforge.com/wow/addons/questie)** (trae QuestieDB, de donde Changa saca las misiones). Si ya lo tenés, seguí.
+
+1. Bajá **[Changa.zip](https://github.com/matud-ntc/Changa/releases/latest/download/Changa.zip)**. Usá ese link: el botón verde *Code → Download ZIP* y los *Source code* de la página de releases bajan una carpeta con otro nombre (`Changa-main`, `Changa-0.2.0`) que el juego no reconoce.
+2. Abrí el zip y arrastrá la carpeta `Changa` que hay adentro a:
+   `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\`
+   Si usás *Extraer todo*, borrá del destino el `\Changa` que Windows agrega al final; si no, queda `AddOns\Changa\Changa` y el juego no lo ve. Tiene que quedar `AddOns\Changa\Changa.toc`.
+3. Cerrá y abrí el juego. En la selección de personaje, en **AddOns**, fijate que esté tildado.
+
+Para actualizar, repetí los mismos pasos y reemplazá la carpeta.
+
+## Uso
 
 | Comando | Qué hace |
 |---|---|
 | `/changa` | abre o cierra la ventana |
-| `/changa <texto>` | busca por zona, misión, quien la da o item de recompensa |
-| `/changa 3 4` | rango: de nivel-3 a nivel+4 (el de fábrica) |
+| `/changa <texto>` | busca por zona, misión, quien la da o recompensa |
+| `/changa 3 4` | cambia el rango: de tu nivel −3 a tu nivel +4 (el de fábrica) |
 | `/changa tracker` | vuelve a mostrar el marco de mazmorra si lo cerraste |
 
-## La ventana
+- **Tarjetas:** cada una dice cuántas misiones hay, de qué niveles y cuánta experiencia suman. Las zonas llevan un escudo de la Alianza con el porcentaje de misiones que la Alianza también puede hacer ahí: verde es una zona tranquila, rojo una zona con mucha Alianza dando vueltas.
+- **Misiones:** quién la da y dónde, qué hay que hacer, quién la recibe, de qué misión viene y qué recompensas tiene. Te marca las que ya tenés y las que están para entregar.
+- **Jefes:** en las mazmorras, cada jefe con su loot.
+- **Mapa:** un pin por misión donde se toma; clic en el pin va a la misión.
+- **Marco de mazmorra:** adentro de una mazmorra aparece un cuadrito con tus misiones de ahí, sus objetivos y los jefes que ya mataron.
 
-- **Grilla**: una tarjeta por zona y por mazmorra con misiones a tu nivel, ordenadas por XP total. Cada tarjeta: nombre, cantidad de misiones, `LV a-b` de sus misiones, XP y, en las zonas, el escudo de la Alianza con el % de misiones de la zona (de todos los niveles) que la Alianza puede tomar: verde hasta 25 %, amarillo, rojo desde 60 %; el tooltip muestra las cuentas. Las zonas al aire libre llevan de fondo el arte del mapa del cliente; las mazmorras, calavera y fondo oscuro. Arriba: buscador, y a la derecha el rango de nivel en uso.
-- **Misiones**: lista a la izquierda por XP con nivel coloreado, "Desde el nivel N", XP, y el estado (`LA TENÉS`, `PARA ENTREGAR`); las encadenadas muestran la anterior debajo. `Seguir` se la pasa a [Baqueano](../Baqueano) (`/pro <id>`) si está cargado. A la derecha, la página: objetivo, quien la da y dónde (si es adentro de la mazmorra lo dice), quien la recibe, de qué misión viene, recompensas a elegir (icono y nombre por calidad, tooltip del item) y la XP; para las del registro también el dinero. El icono de mapa pone un waypoint donde se toma y abre el mapa del mundo; si el cliente no tiene waypoints, arma la ruta con Shortest Path, y si no, Baqueano.
-- **Jefes** (mazmorras): QuestieDB no trae jefes, se derivan: criaturas de la mazmorra que sueltan al menos dos piezas de equipo propias (items que sueltan tres criaturas o menos). Ordenados por nivel; al elegir uno, su loot (propio primero, drops compartidos después) con slot y tipo cuando el cliente los conoce. El retrato es una calavera, salvo que el jefe sea tu objetivo.
-- **Filtrar / Quitar filtro** (con Cheap Upgrades): botón en el encabezado; deja solo lo que tu clase puede usar (clase, armadura, arma y profesión si la pide), en el loot y en las recompensas. En todo lo usable, con o sin filtro, el % de Cheap Upgrades contra lo que tenés puesto: +verde, −rojo. Sale de `CheapUpgrades:WatchedInfo`, el mismo veredicto del tooltip.
-- **Mapa** (zonas con arte en el cliente): el mapa con un pin por misión donde está quien la da; clic en el pin va a la misión.
+Con **[Baqueano](https://github.com/matud-ntc/Baqueano)** instalado, el botón **Seguir** te arma el camino a la misión. Con **Cheap Upgrades**, el botón **Filtrar** deja solo las recompensas y el loot que tu clase puede usar, y todo lo usable muestra cuánto mejora lo que tenés puesto (+verde, −rojo).
 
-## Marco de mazmorra
+La ventana se mueve, se agranda desde la esquina de abajo a la derecha y se cierra con Esc.
 
-Adentro de una instancia que es una sección de Changa aparece un marco chico y movible con las misiones de esa mazmorra que tenés en el registro, sus objetivos (los hechos en gris) y los jefes con un tilde cuando mueren (por `ENCOUNTER_END`, `BOSS_KILL` o al verlos muertos como objetivo). Clic en el título abre la mazmorra en la ventana. La posición queda en `ChangaDB.tracker`.
+## Para desarrollo
 
-## Datos
+- Misiones, NPCs, objetivos, cadenas y zonas: QuestieDB (`LibQuestieDB.Quest/Npc/Object/Item` y su `ZoneDB`, o el de Questie si está cargado).
+- Experiencia: la tabla de Questie con la misma reducción por nivel; para las del registro, la del cliente.
+- Jefes: QuestieDB no los trae, así que se deducen: criaturas de la mazmorra que sueltan al menos dos piezas de equipo propias.
+- Las misiones nuevas de Forever sin zona de mazmorra en la base están a mano en `DUNGEON_QUESTS`.
+- Todo valor del cliente pasa por `Public()` (los "valores secretos" del motor 12.x).
 
-- Misiones, quien las da y recibe, objetivos, cadenas y zonas: QuestieDB (`LibQuestieDB.Quest/Npc/Object/Item`), con las mazmorras y mapas de su `ZoneDB` (o el de Questie si está cargado).
-- XP: la tabla de Questie con la misma reducción por nivel. Para las del registro, la del cliente.
-- Recompensas: items cuyo `questRewards` incluye la misión. Loot de jefes: items de clase arma o armadura por `npcDrops`. El índice de items se arma una sola vez, por partes, al terminar la primera lista.
-- Las misiones nuevas de Forever sin zona de mazmorra en la base están a mano en `DUNGEON_QUESTS` (misma lista que Ficha).
-- Todo valor del cliente pasa por `Public()` (secret values de 12.x).
+`luajit test/simular.lua [nivel]` corre el addon en un WoW simulado. `test/wow.lua` carga QuestieDB entera como el juego y el personaje desde la SavedVariables de Ficha. Desde QuestieDB 1.1 el addon instalado viene "baked" (los datos en el TOC), así que el test lee una copia "source" de la misma versión en `~/dev/QuestieDB-src` (o `QUESTIEDB_SRC`).
 
-La ventana se mueve y se agranda desde la esquina inferior derecha; tamaño y posición quedan en `ChangaDB.frame`. Esc la cierra.
+Para publicar una versión: subir `## Version:` en `Changa/Changa.toc`, después `git tag vX.Y.Z && git push --tags`. GitHub Actions arma el zip y crea la release.
 
-## Probar afuera del juego
+La idea de los estados (falta / en el registro / lista) viene de [Forever Dungeon Quests](https://github.com/ImSundee/forever-dungeon-quest) (MIT); no se usa código suyo. El diseño imita el de un diario de mazmorras sin tomar nada de otro addon: texturas y fuentes de Blizzard, datos de QuestieDB.
 
-```
-cd ~/dev/Changa && luajit test/simular.lua [nivel]
-```
+## Licencia
 
-`test/wow.lua` carga QuestieDB entera como el juego (las entradas Forever de su TOC) y el personaje desde la SavedVariables de Ficha; simula items que llegan async, instancias, objetivos y jefes muertos. `test/simular.lua` recorre la grilla, una zona y una mazmorra con sus pestañas, la búsqueda, el tracker, entregar una misión, subir de nivel y cambiar el rango. No dibuja: anchors y texturas se revisan en el juego.
-
-La idea de los estados (falta / en el registro / lista) viene de [Forever Dungeon Quests](https://github.com/ImSundee/forever-dungeon-quest) (MIT); no se usa código suyo. El layout imita al de DungeonJournal sin tomar nada de él: texturas y fuentes de Blizzard, datos de QuestieDB.
+GPL-3.0. Los datos de misiones vienen de QuestieDB (GPL-3.0).
